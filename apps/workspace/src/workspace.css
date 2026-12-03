@@ -1,0 +1,48 @@
+.workspace { min-height: 100vh; display: grid; grid-template-columns: 84px 1fr; background: var(--ground); color: var(--ink); }
+.workspace-rail { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 16px 8px; background: #0d1727; border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; }
+.workspace-brand { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin: 0 auto 14px; background: linear-gradient(145deg, #75aaff, #577ee8); font-size: 21px; font-weight: 800; color: #071225; }
+.workspace-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 2px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 10.5px; cursor: pointer; }
+.workspace-tab:hover, .workspace-tab.active { background: var(--raised-2); color: var(--ink); }
+.workspace-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.workspace-tab.active { box-shadow: inset 2px 0 var(--blue); }
+.workspace-spacer { flex: 1; }
+.workspace-session { text-align: center; font-size: 10px; color: var(--subtle); padding: 8px 2px; }
+.workspace-content { min-width: 0; }
+/* The workspace rail replaces the mail app's own (inert) rail, so the mail grid drops its first column. */
+.workspace-mail .app-shell { grid-template-columns: 248px minmax(320px, 430px) 1fr; }
+.workspace-mail .app-shell > .rail { display: none; }
+@media (max-width: 1199px) { .workspace-mail .app-shell { grid-template-columns: 220px minmax(300px, 390px) 1fr; } }
+@media (max-width: 899px) { .workspace-mail .app-shell { grid-template-columns: minmax(280px, 42%) 1fr; } }
+@media (max-width: 599px) {
+  .workspace { grid-template-columns: 1fr; padding-bottom: 64px; }
+  .workspace-rail { position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; top: auto; height: 64px; flex-direction: row; justify-content: space-around; padding: 6px; border-right: 0; border-top: 1px solid var(--line); }
+  .workspace-brand, .workspace-spacer, .workspace-session { display: none; }
+  .workspace-tab { flex: 1; font-size: 9.5px; }
+  .workspace-mail .app-shell { display: block; padding-bottom: 0; }
+}
+
+/* Marketing Studio surfaces */
+.studio { padding: 28px clamp(16px, 3vw, 40px) 56px; max-width: 1180px; }
+.studio h1 { font-size: 25px; margin: 4px 0 6px; } .studio h2 { font-size: 17px; margin: 28px 0 10px; } .studio h3 { font-size: 14px; margin: 18px 0 8px; }
+.studio .lede { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 70ch; margin: 0 0 18px; }
+.studio-loading { padding: 40px; color: var(--muted); }
+.studio .eyebrow { color: var(--subtle); font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.studio-banner { border: 1px solid #5a4a1c; background: #2a2210; color: #f0d68a; border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.55; margin: 0 0 18px; }
+.studio-banner.ok { border-color: #1f5a3a; background: #0f2a1d; color: #9fe0bb; }
+.studio table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.studio th, .studio td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.studio thead th { color: var(--subtle); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.studio .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0; }
+.studio label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.studio input[type="text"], .studio input[type="email"], .studio input[type="number"], .studio input[type="datetime-local"], .studio select { background: var(--ground); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); padding: 8px 10px; min-width: 160px; }
+.studio button { border: 0; border-radius: 9px; background: var(--raised-2); color: var(--ink); padding: 8px 14px; cursor: pointer; font-size: 12.5px; }
+.studio button.primary { background: #8dbbff; color: #071629; font-weight: 700; }
+.studio button:disabled { opacity: .5; cursor: not-allowed; }
+.studio button:focus-visible, .studio input:focus-visible, .studio select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.studio .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--raised-2); font-size: 11px; }
+.studio .error { color: #ff9b9b; font-size: 12px; margin: 8px 0; }
+.studio .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.studio .tabs button { border-radius: 9px 9px 0 0; background: transparent; color: var(--muted); }
+.studio .tabs button[aria-selected="true"] { background: var(--raised-2); color: var(--ink); }
+.stackalign-flow-editor svg { max-width: 100%; overflow: auto; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.stackalign-flow-editor [role="toolbar"] { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }

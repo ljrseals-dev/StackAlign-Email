@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "webinar",
+  "name": "Webinar registration",
+  "slug": "webinar",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "Live webinar",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "webinar:landing",
+        "title": "Live webinar",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "Live webinar",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Learn the method in 45 minutes.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "Reserve my seat",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Save your seat",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "webinar:optin",
+        "title": "Save your seat",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Save your seat",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We will send the joining link.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "You're registered",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "webinar:thanks",
+        "title": "You're registered",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "You're registered",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Look out for the confirmation email.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "webinar-e1",
+      "from": "landing",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "webinar-e2",
+      "from": "optin",
+      "to": "thanks",
+      "condition": "submitted"
+    }
+  ]
+}

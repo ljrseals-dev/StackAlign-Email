@@ -1,0 +1,12 @@
+{
+  "name": "@stackalign/marketing-send-bridge",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Durable marketing outbox bridge to the StackAlign mail-server submission service",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@stackalign/campaign-engine": "workspace:*",
+    "dexie": "^4.0.11"
+  }
+}

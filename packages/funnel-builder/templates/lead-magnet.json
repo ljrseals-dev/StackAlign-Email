@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "lead-magnet",
+  "name": "Lead magnet",
+  "slug": "lead-magnet",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "Get the free guide",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "lead-magnet:landing",
+        "title": "Get the free guide",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "Get the free guide",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "A short guide delivered to your inbox.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "Send it to me",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Where should we send it?",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "lead-magnet:optin",
+        "title": "Where should we send it?",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Where should we send it?",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Enter your email to receive the guide.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "Check your inbox",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "lead-magnet:thanks",
+        "title": "Check your inbox",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "Check your inbox",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "The guide is on its way.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "lead-magnet-e1",
+      "from": "landing",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "lead-magnet-e2",
+      "from": "optin",
+      "to": "thanks",
+      "condition": "submitted"
+    }
+  ]
+}

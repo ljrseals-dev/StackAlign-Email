@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "waitlist",
+  "name": "Waitlist",
+  "slug": "waitlist",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "Join the waitlist",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "waitlist:landing",
+        "title": "Join the waitlist",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "Join the waitlist",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Early access opens soon.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "Join",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Reserve your place",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "waitlist:optin",
+        "title": "Reserve your place",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Reserve your place",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Tell us where to send your invitation.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "You're on the list",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "waitlist:thanks",
+        "title": "You're on the list",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "You're on the list",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We'll be in touch.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "waitlist-e1",
+      "from": "landing",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "waitlist-e2",
+      "from": "optin",
+      "to": "thanks",
+      "condition": "submitted"
+    }
+  ]
+}

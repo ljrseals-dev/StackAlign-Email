@@ -1,0 +1,13 @@
+{
+  "name": "@stackalign/marketing-automation",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "Trigger→action workflows with a durable run queue, plus Discourse/Reddit community triggers",
+  "exports": { ".": "./src/index.ts", "./community": "./src/community/index.ts" },
+  "dependencies": {
+    "@stackalign/analytics": "workspace:*",
+    "@stackalign/audience-manager": "workspace:*",
+    "dexie": "^4.0.11"
+  }
+}

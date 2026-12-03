@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "consultation",
+  "name": "Consultation booking",
+  "slug": "consultation",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "Book a free consultation",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "consultation:landing",
+        "title": "Book a free consultation",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "Book a free consultation",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Thirty minutes, no obligation.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "Book now",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Your details",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "consultation:optin",
+        "title": "Your details",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Your details",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We'll confirm your slot by email.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "Request received",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "consultation:thanks",
+        "title": "Request received",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "Request received",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We will confirm shortly.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "consultation-e1",
+      "from": "landing",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "consultation-e2",
+      "from": "optin",
+      "to": "thanks",
+      "condition": "submitted"
+    }
+  ]
+}

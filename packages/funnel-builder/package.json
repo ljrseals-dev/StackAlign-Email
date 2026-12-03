@@ -1,0 +1,19 @@
+{
+  "name": "@stackalign/funnel-builder",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-step funnels on the shared PageDocument schema: flow graph, runtime, consent-capturing opt-in, abandoned-cart scan",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./graph": "./src/graph.ts",
+    "./templates": "./src/templates.ts"
+  },
+  "dependencies": {
+    "@stackalign/analytics": "workspace:*",
+    "@stackalign/audience-manager": "workspace:*",
+    "@stackalign/page-editor": "workspace:*",
+    "react": "^19.0.0"
+  }
+}

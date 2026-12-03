@@ -1,0 +1,19 @@
+{
+  "name": "@stackalign/page-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed visual page editor and email/web renderers for StackAlign Marketing Studio",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./email": "./src/renderers/email.ts",
+    "./web": "./src/renderers/web.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "dependencies": {
+    "idb": "^8.0.3"
+  }
+}

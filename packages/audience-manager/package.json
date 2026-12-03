@@ -1,0 +1,22 @@
+{
+  "name": "@stackalign/audience-manager",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Audience storage, auditable consent capture, segment resolution, and campaign compliance gate",
+  "exports": {
+    ".": "./src/index.ts",
+    "./database": "./src/database.ts",
+    "./consent": "./src/consent.ts",
+    "./compliance": "./src/compliance.ts",
+    "./segments": "./src/segments.ts",
+    "./types": "./src/types.ts"
+  },
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react-dom": "^19.0.0"
+  }
+}

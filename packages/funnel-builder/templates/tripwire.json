@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "id": "tripwire",
+  "name": "Tripwire with upsell",
+  "slug": "tripwire",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "A small first step",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:landing",
+        "title": "A small first step",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "A small first step",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Low-cost starter offer.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "See the offer",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "offer",
+      "kind": "sales",
+      "title": "Starter bundle",
+      "slug": "offer",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:offer",
+        "title": "Starter bundle",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "offer-h",
+            "type": "heading",
+            "props": {
+              "text": "Starter bundle",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "offer-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Everything you need to begin.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "offer-b",
+            "type": "button",
+            "props": {
+              "text": "Add to cart",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "checkout",
+      "kind": "checkout",
+      "title": "Checkout",
+      "slug": "checkout",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:checkout",
+        "title": "Checkout",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "checkout-h",
+            "type": "heading",
+            "props": {
+              "text": "Checkout",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "checkout-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Complete your purchase.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "upsell",
+      "kind": "upsell",
+      "title": "Upgrade your order",
+      "slug": "upsell",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:upsell",
+        "title": "Upgrade your order",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "upsell-h",
+            "type": "heading",
+            "props": {
+              "text": "Upgrade your order",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "upsell-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Add the full course at a discount.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "upsell-b",
+            "type": "button",
+            "props": {
+              "text": "Yes, upgrade",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "downsell",
+      "kind": "downsell",
+      "title": "How about the lite version?",
+      "slug": "downsell",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:downsell",
+        "title": "How about the lite version?",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "downsell-h",
+            "type": "heading",
+            "props": {
+              "text": "How about the lite version?",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "downsell-p",
+            "type": "paragraph",
+            "props": {
+              "text": "A smaller add-on for less.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "downsell-b",
+            "type": "button",
+            "props": {
+              "text": "Add lite",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "Thank you",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "tripwire:thanks",
+        "title": "Thank you",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "Thank you",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Your order is confirmed.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "tripwire-e1",
+      "from": "landing",
+      "to": "offer",
+      "condition": "default"
+    },
+    {
+      "id": "tripwire-e2",
+      "from": "offer",
+      "to": "checkout",
+      "condition": "accepted"
+    },
+    {
+      "id": "tripwire-e3",
+      "from": "offer",
+      "to": "thanks",
+      "condition": "declined"
+    },
+    {
+      "id": "tripwire-e4",
+      "from": "checkout",
+      "to": "upsell",
+      "condition": "completed"
+    },
+    {
+      "id": "tripwire-e5",
+      "from": "upsell",
+      "to": "thanks",
+      "condition": "accepted"
+    },
+    {
+      "id": "tripwire-e6",
+      "from": "upsell",
+      "to": "downsell",
+      "condition": "declined"
+    },
+    {
+      "id": "tripwire-e7",
+      "from": "downsell",
+      "to": "thanks",
+      "condition": "accepted"
+    },
+    {
+      "id": "tripwire-e8",
+      "from": "downsell",
+      "to": "thanks",
+      "condition": "declined"
+    }
+  ]
+}

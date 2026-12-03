@@ -1,0 +1,17 @@
+{
+  "name": "@stackalign/integrations",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@stackalign/audience-manager": "workspace:*",
+    "@stackalign/page-editor": "workspace:*"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "description": "Server-side ESP/CRM connectors (Mailchimp, HubSpot, ActiveCampaign) for StackAlign Marketing Studio"
+}

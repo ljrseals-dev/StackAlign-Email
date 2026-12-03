@@ -1,0 +1,20 @@
+{
+  "name": "@stackalign/campaign-engine",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Campaign lifecycle, compliant scheduling, deterministic experiments, and backend-neutral send dispatch",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./scheduler": "./src/scheduler.ts",
+    "./ab-testing": "./src/ab-testing.ts",
+    "./rate-limiter": "./src/rate-limiter.ts",
+    "./backend": "./src/backend.ts",
+    "./database": "./src/database.ts"
+  },
+  "dependencies": {
+    "@stackalign/audience-manager": "workspace:*",
+    "dexie": "^4.0.11"
+  }
+}

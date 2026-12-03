@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "product-launch",
+  "name": "Product launch",
+  "slug": "product-launch",
+  "status": "draft",
+  "entryStepId": "teaser",
+  "steps": [
+    {
+      "id": "teaser",
+      "kind": "landing",
+      "title": "Something new is coming",
+      "slug": "teaser",
+      "page": {
+        "schemaVersion": 1,
+        "id": "product-launch:teaser",
+        "title": "Something new is coming",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "teaser-h",
+            "type": "heading",
+            "props": {
+              "text": "Something new is coming",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "teaser-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Be first to hear when it launches.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "teaser-b",
+            "type": "button",
+            "props": {
+              "text": "Notify me",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Join the launch list",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "product-launch:optin",
+        "title": "Join the launch list",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Join the launch list",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We will email you on launch day.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "offer",
+      "kind": "sales",
+      "title": "Launch offer",
+      "slug": "offer",
+      "page": {
+        "schemaVersion": 1,
+        "id": "product-launch:offer",
+        "title": "Launch offer",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "offer-h",
+            "type": "heading",
+            "props": {
+              "text": "Launch offer",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "offer-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Founding-customer pricing for a limited time.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "offer-b",
+            "type": "button",
+            "props": {
+              "text": "Buy now",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "checkout",
+      "kind": "checkout",
+      "title": "Checkout",
+      "slug": "checkout",
+      "page": {
+        "schemaVersion": 1,
+        "id": "product-launch:checkout",
+        "title": "Checkout",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "checkout-h",
+            "type": "heading",
+            "props": {
+              "text": "Checkout",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "checkout-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Complete your purchase.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "You're in",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "product-launch:thanks",
+        "title": "You're in",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "You're in",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Thanks for your order.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "product-launch-e1",
+      "from": "teaser",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "product-launch-e2",
+      "from": "optin",
+      "to": "offer",
+      "condition": "submitted"
+    },
+    {
+      "id": "product-launch-e3",
+      "from": "offer",
+      "to": "checkout",
+      "condition": "accepted"
+    },
+    {
+      "id": "product-launch-e4",
+      "from": "offer",
+      "to": "thanks",
+      "condition": "declined"
+    },
+    {
+      "id": "product-launch-e5",
+      "from": "checkout",
+      "to": "thanks",
+      "condition": "completed"
+    }
+  ]
+}

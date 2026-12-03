@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "newsletter",
+  "name": "Newsletter signup",
+  "slug": "newsletter",
+  "status": "draft",
+  "entryStepId": "optin",
+  "steps": [
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Subscribe to the newsletter",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "newsletter:optin",
+        "title": "Subscribe to the newsletter",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Subscribe to the newsletter",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "One useful email a week.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "Welcome aboard",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "newsletter:thanks",
+        "title": "Welcome aboard",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "Welcome aboard",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Your first issue is coming.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "newsletter-e1",
+      "from": "optin",
+      "to": "thanks",
+      "condition": "submitted"
+    }
+  ]
+}

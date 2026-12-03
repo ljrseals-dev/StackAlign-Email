@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "free-trial",
+  "name": "Free trial",
+  "slug": "free-trial",
+  "status": "draft",
+  "entryStepId": "landing",
+  "steps": [
+    {
+      "id": "landing",
+      "kind": "landing",
+      "title": "Try it free",
+      "slug": "landing",
+      "page": {
+        "schemaVersion": 1,
+        "id": "free-trial:landing",
+        "title": "Try it free",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "landing-h",
+            "type": "heading",
+            "props": {
+              "text": "Try it free",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-p",
+            "type": "paragraph",
+            "props": {
+              "text": "No card needed for 14 days.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "landing-b",
+            "type": "button",
+            "props": {
+              "text": "Start trial",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "optin",
+      "kind": "opt-in",
+      "title": "Create your trial",
+      "slug": "optin",
+      "page": {
+        "schemaVersion": 1,
+        "id": "free-trial:optin",
+        "title": "Create your trial",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "optin-h",
+            "type": "heading",
+            "props": {
+              "text": "Create your trial",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "optin-p",
+            "type": "paragraph",
+            "props": {
+              "text": "We'll email your access details.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      },
+      "consentText": "I agree to receive marketing email about this offer. I can unsubscribe at any time."
+    },
+    {
+      "id": "plans",
+      "kind": "sales",
+      "title": "Pick a plan when you're ready",
+      "slug": "plans",
+      "page": {
+        "schemaVersion": 1,
+        "id": "free-trial:plans",
+        "title": "Pick a plan when you're ready",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "plans-h",
+            "type": "heading",
+            "props": {
+              "text": "Pick a plan when you're ready",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "plans-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Plans start small and scale.",
+              "align": "left"
+            }
+          },
+          {
+            "id": "plans-b",
+            "type": "button",
+            "props": {
+              "text": "View plans",
+              "href": "#next",
+              "align": "center"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "thank-you",
+      "title": "Trial started",
+      "slug": "thanks",
+      "page": {
+        "schemaVersion": 1,
+        "id": "free-trial:thanks",
+        "title": "Trial started",
+        "mode": "web",
+        "blocks": [
+          {
+            "id": "thanks-h",
+            "type": "heading",
+            "props": {
+              "text": "Trial started",
+              "level": 1,
+              "align": "left"
+            }
+          },
+          {
+            "id": "thanks-p",
+            "type": "paragraph",
+            "props": {
+              "text": "Check your email to get going.",
+              "align": "left"
+            }
+          }
+        ],
+        "updatedAt": "2026-01-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "edges": [
+    {
+      "id": "free-trial-e1",
+      "from": "landing",
+      "to": "optin",
+      "condition": "default"
+    },
+    {
+      "id": "free-trial-e2",
+      "from": "optin",
+      "to": "plans",
+      "condition": "submitted"
+    },
+    {
+      "id": "free-trial-e3",
+      "from": "plans",
+      "to": "thanks",
+      "condition": "default"
+    }
+  ]
+}
