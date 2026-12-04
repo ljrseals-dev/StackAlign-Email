@@ -1,0 +1,10 @@
+{
+  "name": "@stackalign/mail-submission",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Node service that accepts campaign sends over authenticated HTTPS and submits them to the mail server over SMTP",
+  "exports": { ".": "./src/index.ts", "./client": "./src/client.ts", "./service": "./src/service.ts" },
+  "dependencies": { "@stackalign/campaign-engine": "workspace:*", "@stackalign/marketing-send-bridge": "workspace:*", "nodemailer": "^6.9.16" },
+  "devDependencies": { "@types/nodemailer": "^6.4.17", "smtp-server": "^3.13.6", "@types/smtp-server": "^3.5.10", "mailparser": "^3.7.1", "@types/mailparser": "^3.4.5" }
+}

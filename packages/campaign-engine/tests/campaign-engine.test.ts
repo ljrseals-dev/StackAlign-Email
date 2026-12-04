@@ -29,7 +29,7 @@ async function compliantContact(email: string) {
   return captureConsent({ email, postalAddress: "10 Example Street, Boston, MA 02110", consentText: "I agree to receive marketing email." }, context, now);
 }
 async function createCampaign(contactIds: string[], extra: Partial<Parameters<typeof engine.create>[0]> = {}) {
-  return engine.create({ id: "cmp-1", name: "Launch", recipientContactIds: contactIds, listUnsubscribeHeaderPresent: true, senderAuthenticated: true, timezone: "America/New_York", rateLimitPerHour: 100, ...extra });
+  return engine.create({ id: "cmp-1", name: "Launch", recipientContactIds: contactIds, listUnsubscribeHeaderPresent: true, senderAuthenticated: true, sender: { fromName: "StackAlign Test", physicalAddress: "1 Sender Way, Boston, MA 02110" }, timezone: "America/New_York", rateLimitPerHour: 100, ...extra });
 }
 
 describe("campaign lifecycle and compliance", () => {
@@ -41,8 +41,7 @@ describe("campaign lifecycle and compliance", () => {
   });
 
   it("rechecks compliance before scheduled -> sending and refuses non-compliant recipients", async () => {
-    const { contact } = await captureConsent({ email: "missing-address@example.test", consentText: "I agree." }, context, now);
-    await createCampaign([contact.id]);
+    await createCampaign(["contact-without-consent"]);
     await engine.schedule("cmp-1", now + 1000);
     now += 1000;
     await expect(engine.dispatchDue("cmp-1")).rejects.toMatchObject({ code: "COMPLIANCE_BLOCKED" });
@@ -79,7 +78,7 @@ describe("campaign lifecycle and compliance", () => {
     const { contact } = await compliantContact("pause@example.test");
     let backendAccepts = false;
     const resumable = new CampaignEngine({ enqueue: async () => ({ accepted: backendAccepts }) }, { now: () => now });
-    await resumable.create({ id: "cmp-pause", name: "Pause test", recipientContactIds: [contact.id], listUnsubscribeHeaderPresent: true, senderAuthenticated: true, timezone: "UTC", rateLimitPerHour: 10 });
+    await resumable.create({ id: "cmp-pause", name: "Pause test", recipientContactIds: [contact.id], listUnsubscribeHeaderPresent: true, senderAuthenticated: true, sender: { fromName: "StackAlign Test", physicalAddress: "1 Sender Way, Boston, MA 02110" }, timezone: "UTC", rateLimitPerHour: 10 });
     await resumable.schedule("cmp-pause", now + 1);
     now += 1;
     await resumable.dispatchDue("cmp-pause");
@@ -124,5 +123,20 @@ describe("A/B assignment and scheduling", () => {
     const next = nextRecipientLocalNineAm(instant, "America/New_York");
     expect(Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(new Date(next)))).toBe(9);
     expect(() => nextRecipientLocalNineAm(instant, "Not/A_Zone")).toThrow();
+  });
+});
+
+describe("sender profile gate", () => {
+  it("lets a consented contact without a postal address receive a campaign, and blocks when the sender profile is missing", async () => {
+    const { contact } = await captureConsent({ email: "funnel@example.test", consentText: "I agree." }, context, now);
+    await engine.create({ id: "cmp-nosender", name: "No sender", recipientContactIds: [contact.id], listUnsubscribeHeaderPresent: true, senderAuthenticated: true, timezone: "UTC", rateLimitPerHour: 10 });
+    await engine.schedule("cmp-nosender", now + 1000);
+    now += 1000;
+    await expect(engine.dispatchDue("cmp-nosender")).rejects.toMatchObject({ code: "COMPLIANCE_BLOCKED" });
+    await createCampaign([contact.id]);
+    await engine.schedule("cmp-1", now + 1000);
+    now += 1000;
+    const result = await engine.dispatchDue("cmp-1");
+    expect(result.accepted).toBe(1);
   });
 });

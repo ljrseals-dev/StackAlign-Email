@@ -34,9 +34,22 @@ pnpm exec playwright test   # set PW_CHROMIUM_EXECUTABLE if your Chromium differ
 - Unimplemented features throw a typed NOT_IMPLEMENTED / NOT_SUPPORTED error.
 - Mail initial bundle ≤ 150 KB gzip (currently ~87 KB; `pnpm budget`).
 
+## Running with delivery (server)
+```bash
+pnpm build
+SMTP_URL=smtps://user:pass@smtp.example.com FROM_ADDRESS=news@example.com \
+API_TOKEN=<24+ chars> UNSUBSCRIBE_SECRET=<24+ chars> PUBLIC_BASE_URL=https://mail.example.com \
+ADMIN_USER=admin ADMIN_PASSWORD_HASH='scrypt$...' TRUST_PROXY=1 STATIC_DIR=dist \
+node --import tsx packages/mail-submission/src/server-main.ts
+```
+Open the server URL, go to Campaigns, sign in, and use **Send queued now**. See `packages/mail-submission/src/server-main.ts` for generating the password hash. Put TLS in front of the server.
+
+## Docs
+`docs/marketing/`: editor, campaign, funnel and compliance guides; per-provider ESP setup; `THREAT-MODEL.md`; `M4-SPEC-CONFLICTS.md`; `MILESTONE-STATUS.md`; `KNOWN-ISSUES.md`. SBOM: `release/sbom.cdx.json`.
+
 ## Not included — read before deploying
-- **No login/auth.** Only a local session port exists.
-- **No mail-submission service.** Campaign sends accumulate in the marketing outbox and are never delivered until a server-side service implements `MailServerSubmissionPort`. The UI says so and never reports "delivered".
-- **No payment provider.** Checkout steps are preview-only.
-- **ESP connectors are tested against hand-authored fixtures**, not live APIs. The HubSpot widget shape and Mailchimp queued status are unverified.
-- See `docs/marketing/KNOWN-ISSUES.md`.
+- Public funnel pages are not hosted; checkout is preview-only (no payments).
+- The mail client has no login of its own.
+- ESP connectors were tested against hand-written fixtures only, and the HubSpot widget payload is unverified.
+- Server state is a single-process JSON file.
+- Full list: `docs/marketing/KNOWN-ISSUES.md`.

@@ -1,4 +1,5 @@
 import { getAudienceDatabase } from "@stackalign/audience-manager/database";
+import type { SenderProfile } from "@stackalign/audience-manager/types";
 import { AudienceManager } from "@stackalign/audience-manager/compliance";
 import type { AutomationPorts, ContactSnapshot } from "./types";
 
@@ -45,18 +46,20 @@ export interface AutomationOutboxJob { id: string; idempotencyKey: string; conta
 
 /**
  * Automated email goes through the same gate as campaigns: AudienceManager.canSend() must pass for this contact
- * (consent record, not suppressed, postal address, unsubscribe header, authenticated sender) before a job is persisted to the outbox.
+ * (consent record, not suppressed, sender address, unsubscribe header, authenticated sender) before a job is persisted to the outbox.
  * `senderAuthenticated` is supplied by configuration, never assumed.
  */
 export function createGatedEmailPort(options: {
   outbox: { enqueue(job: AutomationOutboxJob): Promise<{ accepted: boolean }> };
   senderAuthenticated: () => boolean;
   listUnsubscribeHeaderPresent?: boolean;
+  /** Sender identity for the gate. Supplied by configuration; when it is absent every automated email is blocked. */
+  sender?: () => SenderProfile | undefined;
   audience?: AudienceManager;
 }): AutomationPorts["sendEmail"] {
   const audience = options.audience ?? new AudienceManager();
   return async (args) => {
-    const gate = await audience.canSend({ id: `automation:${args.runId}`, recipientContactIds: [args.contactId], listUnsubscribeHeaderPresent: options.listUnsubscribeHeaderPresent ?? true, senderAuthenticated: options.senderAuthenticated() });
+    const gate = await audience.canSend({ id: `automation:${args.runId}`, recipientContactIds: [args.contactId], listUnsubscribeHeaderPresent: options.listUnsubscribeHeaderPresent ?? true, senderAuthenticated: options.senderAuthenticated(), sender: options.sender?.() });
     if (!gate.ok) return { status: "blocked", blockers: gate.blockers.map((b) => b.message) };
     const recipient = gate.recipients[0]!;
     const result = await options.outbox.enqueue({ id: args.idempotencyKey, idempotencyKey: args.idempotencyKey, contactId: recipient.id, email: recipient.email, templateId: args.templateId, subject: args.subject, runId: args.runId });

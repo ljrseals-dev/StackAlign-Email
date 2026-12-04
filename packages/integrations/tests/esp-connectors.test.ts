@@ -53,9 +53,15 @@ describe("MailchimpConnector", () => {
     await expect(mailchimp(fetchImpl).sendCampaign("cmp-1")).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(calls).toHaveLength(1);
   });
-  it("maps a quota backlog to state=queued with the reason, not a failure", async () => {
-    const { fetchImpl } = scriptedFetch([{ body: { is_ready: true } }, { status: 204 }, { body: { status: "queued", queued_reason: "hourly sending quota reached" } }]);
-    expect(await mailchimp(fetchImpl).sendCampaign("cmp-1")).toEqual({ externalId: "cmp-1", state: "queued", queuedReason: "hourly sending quota reached" });
+  it("maps documented Mailchimp statuses: schedule→queued, sending/delivering→sending, sent/delivered→sent, anything else→unknown", async () => {
+    const cases: Array<[Record<string, unknown>, string]> = [
+      [{ status: "schedule" }, "queued"], [{ status: "sending" }, "sending"], [{ status: "save", delivery_status: { status: "delivering" } }, "sending"],
+      [{ status: "sent" }, "sent"], [{ status: "save", delivery_status: { status: "delivered" } }, "sent"], [{ status: "paused" }, "unknown"],
+    ];
+    for (const [body, state] of cases) {
+      const { fetchImpl } = scriptedFetch([{ body: { is_ready: true } }, { status: 204 }, { body }]);
+      expect(await mailchimp(fetchImpl).sendCampaign("cmp-1")).toEqual({ externalId: "cmp-1", state });
+    }
   });
   it("labels opens unreliable and sums bounces", async () => {
     const { fetchImpl } = scriptedFetch([{ body: { emails_sent: 10, opens: { opens_total: 9 }, clicks: { clicks_total: 4, unique_clicks: 3 }, bounces: { hard_bounces: 1, soft_bounces: 2, syntax_errors: 0 }, unsubscribed: 1, abuse_reports: 0 } }]);

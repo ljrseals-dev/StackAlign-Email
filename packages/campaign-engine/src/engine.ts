@@ -98,7 +98,8 @@ export class CampaignEngine {
       id: campaign.id,
       recipientContactIds: campaign.recipientContactIds,
       listUnsubscribeHeaderPresent: campaign.listUnsubscribeHeaderPresent,
-      senderAuthenticated: campaign.senderAuthenticated
+      senderAuthenticated: campaign.senderAuthenticated,
+      sender: campaign.sender
     });
     if (!compliance.ok) throw createComplianceBlockedError(compliance.blockers);
 
@@ -190,7 +191,7 @@ export class CampaignEngine {
     if (!campaign?.abTest?.winnerVariantId) throw new Error("Select an A/B winner before sending the remainder.");
     if (campaign.abTest.remainderSent) throw new Error("A/B remainder has already been dispatched.");
     if (campaign.status !== "sending") throw new Error("Campaign must be sending to dispatch the A/B remainder.");
-    const compliance = await this.audience.canSend({ id, recipientContactIds: campaign.recipientContactIds, listUnsubscribeHeaderPresent: campaign.listUnsubscribeHeaderPresent, senderAuthenticated: campaign.senderAuthenticated });
+    const compliance = await this.audience.canSend({ id, recipientContactIds: campaign.recipientContactIds, listUnsubscribeHeaderPresent: campaign.listUnsubscribeHeaderPresent, senderAuthenticated: campaign.senderAuthenticated, sender: campaign.sender });
     if (!compliance.ok) throw createComplianceBlockedError(compliance.blockers);
     const existing = new Set((await db.sends.where("campaignId").equals(id).toArray()).map((send) => send.recipientContactId));
     const remainder = compliance.recipients.filter((contact) => !existing.has(contact.id));
@@ -236,7 +237,7 @@ export class CampaignEngine {
     const campaign = await this.get(id);
     if (!campaign) throw new Error(`Campaign ${id} does not exist.`);
     // Re-check compliance before a paused campaign re-enters sending.
-    const compliance = await this.audience.canSend({ id, recipientContactIds: campaign.recipientContactIds, listUnsubscribeHeaderPresent: campaign.listUnsubscribeHeaderPresent, senderAuthenticated: campaign.senderAuthenticated });
+    const compliance = await this.audience.canSend({ id, recipientContactIds: campaign.recipientContactIds, listUnsubscribeHeaderPresent: campaign.listUnsubscribeHeaderPresent, senderAuthenticated: campaign.senderAuthenticated, sender: campaign.sender });
     if (!compliance.ok) throw createComplianceBlockedError(compliance.blockers);
     const resumed = await this.transition(id, "sending", { pauseReason: undefined });
     await this.drainPending(id);

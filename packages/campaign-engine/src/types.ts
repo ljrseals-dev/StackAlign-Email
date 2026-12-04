@@ -1,4 +1,4 @@
-import type { CampaignComplianceRequest, Contact } from "@stackalign/audience-manager";
+import type { CampaignComplianceRequest, Contact, SenderProfile } from "@stackalign/audience-manager";
 
 export type CampaignStatus = "draft" | "scheduled" | "sending" | "paused" | "sent";
 export type CampaignSendStatus = "queued" | "dispatching" | "accepted" | "delivered" | "failed";
@@ -14,10 +14,13 @@ export interface CampaignVariant {
 export interface Campaign {
   id: string;
   name: string;
+  subject?: string;
   status: CampaignStatus;
   recipientContactIds: string[];
   listUnsubscribeHeaderPresent: boolean;
   senderAuthenticated: boolean;
+  /** Sender identity and physical address, checked by the compliance gate at schedule-to-send time. */
+  sender?: SenderProfile;
   /** Absolute instant in UTC, stored as epoch milliseconds. */
   sendAt: number | null;
   timezone: string;
@@ -50,9 +53,12 @@ export interface CampaignSend {
 export interface CampaignCreateInput {
   id: string;
   name: string;
+  /** Email subject line used when the campaign is delivered. */
+  subject?: string;
   recipientContactIds: string[];
   listUnsubscribeHeaderPresent: boolean;
   senderAuthenticated: boolean;
+  sender?: SenderProfile;
   timezone: string;
   rateLimitPerHour: number;
   variants?: CampaignVariant[];

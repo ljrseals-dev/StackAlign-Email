@@ -244,9 +244,11 @@ describe("gated automated email", () => {
   beforeEach(async () => { await deleteAudienceDatabaseForTests(); jobs.length = 0; });
 
   it("blocks without consent or authentication and enqueues once a compliant contact passes the gate", async () => {
-    const { contact } = await captureConsent({ email: "a@example.com", postalAddress: "1 Main St", consentText: "Yes" }, ctx);
+    const { contact } = await captureConsent({ email: "a@example.com", consentText: "Yes" }, ctx);
     let authed = false;
-    const send = createGatedEmailPort({ outbox, senderAuthenticated: () => authed });
+    const sender = { fromName: "Acme", physicalAddress: "1 Sender Way, Boston, MA 02110" };
+    expect(await createGatedEmailPort({ outbox, senderAuthenticated: () => true })(args(contact.id))).toMatchObject({ status: "blocked", blockers: [expect.stringMatching(/sender/i), expect.stringMatching(/sender/i)] });
+    const send = createGatedEmailPort({ outbox, senderAuthenticated: () => authed, sender: () => sender });
     expect(await send(args(contact.id))).toMatchObject({ status: "blocked", blockers: [expect.stringMatching(/authenticated/)] });
     authed = true;
     expect(await send(args(contact.id))).toEqual({ status: "sent" });

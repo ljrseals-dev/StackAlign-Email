@@ -70,13 +70,13 @@ export class MailchimpConnector implements Connector {
     const checklist = await this.get<{ is_ready?: boolean }>(`/campaigns/${id}/send-checklist`);
     if (!checklist.is_ready) throw new ConnectorError("PRECONDITION_FAILED", "Mailchimp send checklist is not satisfied");
     await this.send("POST", `/campaigns/${id}/actions/send`);
-    const status = await this.get<{ status?: string; queued_reason?: string; delivery_status?: { status?: string; reason?: string } }>(`/campaigns/${id}`);
-    const reason = status.queued_reason ?? status.delivery_status?.reason;
+    // Documented values (Mailchimp Marketing API, GET /campaigns/{id}): status = save|paused|schedule|sending|sent|canceled|canceling|archived;
+    // delivery_status.status = delivering|delivered|canceling|canceled. There is no documented queued/queued_reason field, so none is read.
+    const status = await this.get<{ status?: string; delivery_status?: { status?: string } }>(`/campaigns/${id}`);
     const s = norm(status.status), d = norm(status.delivery_status?.status);
-    // Mailchimp's documented delivery_status can be "delayed"; the original spec also names "queued"/queued_reason. Treat all as backlog, never as failure.
-    if (s === "queued" || d === "queued" || d === "delayed" || s === "schedule" || status.queued_reason) return { externalId, state: "queued", queuedReason: reason };
-    if (s === "sent") return { externalId, state: "sent" };
-    if (s === "sending") return { externalId, state: "sending" };
+    if (s === "sent" || d === "delivered") return { externalId, state: "sent" };
+    if (s === "sending" || d === "delivering") return { externalId, state: "sending" };
+    if (s === "schedule") return { externalId, state: "queued" };
     return { externalId, state: "unknown" };
   }
 

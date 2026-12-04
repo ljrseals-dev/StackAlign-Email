@@ -12,18 +12,26 @@ const context: ConsentCaptureContext = {
   jurisdiction: "GDPR"
 };
 const campaign = (recipientContactIds: string[]): CampaignComplianceRequest => ({
-  id: "campaign-1", recipientContactIds, listUnsubscribeHeaderPresent: true, senderAuthenticated: true
+  id: "campaign-1", recipientContactIds, listUnsubscribeHeaderPresent: true, senderAuthenticated: true, sender: { fromName: "StackAlign Test", physicalAddress: "1 Sender Way, Boston, MA 02110" }
 });
 
 beforeEach(async () => { await deleteAudienceDatabaseForTests(); });
 afterEach(async () => { await deleteAudienceDatabaseForTests(); });
 
 describe("AudienceManager compliance gate", () => {
-  it("rejects a campaign when a contact has no postal address", async () => {
-    const { contact } = await captureConsent({ email: "address@example.test", consentText: "I agree to receive email." }, context);
+  it("allows a contact with no postal address when the sender profile is complete", async () => {
+    const { contact } = await captureConsent({ email: "noaddr@example.test", consentText: "I agree to receive email." }, context);
     const result = await new AudienceManager().canSend(campaign([contact.id]));
-    expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.blockers.map((blocker) => blocker.code)).toContain("missing_postal_address");
+    expect(result.ok).toBe(true);
+  });
+
+  it("blocks a campaign whose sender has no physical address or from-name", async () => {
+    const { contact } = await captureConsent({ email: "sender@example.test", consentText: "I agree to receive email." }, context);
+    for (const sender of [undefined, { fromName: "A", physicalAddress: " " }, { fromName: "", physicalAddress: "1 St" }]) {
+      const result = await new AudienceManager().canSend({ ...campaign([contact.id]), sender });
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.blockers.map((b) => b.code).some((c) => c === "missing_sender_address" || c === "missing_sender_name")).toBe(true);
+    }
   });
 
   it("rejects a contact without a consent record", async () => {

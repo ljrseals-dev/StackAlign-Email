@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type { Email, SyncState } from "../../domain/src/models";
+import type { OutboxMutation } from "../../sync-engine/src/types";
 
 type StoredEmail = Email & { accountId: string };
 interface StackAlignDB extends DBSchema {
@@ -7,7 +8,7 @@ interface StackAlignDB extends DBSchema {
   syncState: { key: string; value: SyncState };
   mutations: {
     key: string;
-    value: { id: string; accountId: string; objectId: string; type: string; payload: unknown; status: "pending" | "processing" | "confirmed" | "conflict" | "failed"; attempts: number; createdAt: number; nextAttemptAt: number; idempotencyKey: string };
+    value: OutboxMutation;
     indexes: { "by-status": string; "by-account": string };
   };
   preferences: { key: string; value: { key: string; value: unknown } };

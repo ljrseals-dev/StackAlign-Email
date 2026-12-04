@@ -78,11 +78,18 @@ export interface ConsentCaptureInput {
   tags?: string[];
 }
 
+/** The party sending the campaign. CAN-SPAM requires the sender's valid physical postal address in every commercial message. */
+export interface SenderProfile {
+  fromName: string;
+  physicalAddress: string;
+}
+
 export interface CampaignComplianceRequest {
   id: string;
   recipientContactIds: string[];
   listUnsubscribeHeaderPresent: boolean;
   senderAuthenticated: boolean;
+  sender?: SenderProfile;
 }
 
 export type ComplianceBlockerCode =
@@ -95,7 +102,8 @@ export type ComplianceBlockerCode =
   | "contact_not_active"
   | "missing_consent"
   | "invalid_consent_record"
-  | "missing_postal_address";
+  | "missing_sender_name"
+  | "missing_sender_address";
 
 export interface ComplianceBlocker {
   code: ComplianceBlockerCode;

@@ -37,9 +37,9 @@ export function normalizePageDocument(doc: PageDocument): PageDocument {
   };
 }
 
-function sortObject(value: unknown): any {
-  if (Array.isArray(value)) return value.map(sortObject);
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, sortObject(v)]));
+function sortObject<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(sortObject) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, sortObject(v)])) as T;
   return value;
 }
 

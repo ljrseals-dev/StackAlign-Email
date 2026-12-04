@@ -92,14 +92,13 @@ test("campaigns stay blocked until sender prerequisites are attested, then dispa
   await page.clock.install({ time: new Date("2026-12-02T12:00:00.000Z") });
   await page.goto("/#/audience");
   await page.getByLabel("Email address").fill("camp@example.test");
-  await page.getByLabel("Postal address").fill("1 Test Way, Boston, MA 02110");
   await page.getByRole("checkbox", { name: "I agree to receive marketing email." }).check();
   await page.getByRole("button", { name: "Subscribe" }).click();
   await expect(page.getByRole("row").filter({ hasText: "camp@example.test" })).toContainText("granted");
 
   await page.getByRole("button", { name: "Campaigns" }).click();
   await expect(page.getByText("No campaigns yet.")).toBeVisible(); // baseline
-  await page.getByLabel("Name").fill("Winter news");
+  await page.getByLabel("Name", { exact: true }).fill("Winter news");
   await page.getByRole("button", { name: "Schedule to all active contacts" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Campaign scheduled." })).toBeVisible();
   await page.clock.fastForward(11 * 60_000);
@@ -109,11 +108,13 @@ test("campaigns stay blocked until sender prerequisites are attested, then dispa
   await expect(page.getByText("0 waiting, 0 submitted")).toBeVisible();
 
   // Attest, and the campaign created earlier was snapshotted with false flags: create a fresh one.
+  await page.getByLabel("From name").fill("Test Sender");
+  await page.getByLabel("Sender physical postal address").fill("1 Sender Way, Boston, MA 02110");
   await page.getByLabel("Sender domain is authenticated").check();
   await page.getByLabel("The mail server adds a List-Unsubscribe header").check();
   // The "Send at" field was prefilled before the clock moved; set it to ten minutes from the page's current time.
   await page.getByLabel("Send at").fill(await page.evaluate(() => { const ms = Date.now() + 10 * 60_000; return new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 16); }));
-  await page.getByLabel("Name").fill("Winter news 2");
+  await page.getByLabel("Name", { exact: true }).fill("Winter news 2");
   await page.getByRole("button", { name: "Schedule to all active contacts" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Campaign scheduled." })).toBeVisible();
   await page.clock.fastForward(11 * 60_000);

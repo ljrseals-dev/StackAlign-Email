@@ -1,0 +1,46 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write   # keyless cosign signing via GitHub OIDC
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm lint && pnpm test
+      - name: Reproducible build
+        run: |
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)" >> "$GITHUB_ENV"
+          export SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)
+          pnpm build && pnpm budget
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: SBOM (CycloneDX 1.5)
+        run: pnpm sbom
+      - name: Package
+        run: |
+          tar --sort=name --mtime="@${SOURCE_DATE_EPOCH}" --owner=0 --group=0 --numeric-owner -czf stackalign-email-${GITHUB_REF_NAME}.tar.gz dist
+          sha256sum stackalign-email-${GITHUB_REF_NAME}.tar.gz release/sbom.cdx.json > SHA256SUMS
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign (keyless)
+        run: |
+          cosign sign-blob --yes --bundle stackalign-email-${GITHUB_REF_NAME}.tar.gz.sigstore stackalign-email-${GITHUB_REF_NAME}.tar.gz
+          cosign sign-blob --yes --bundle sbom.cdx.json.sigstore release/sbom.cdx.json
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            stackalign-email-*.tar.gz
+            *.sigstore
+            release/sbom.cdx.json
+            SHA256SUMS

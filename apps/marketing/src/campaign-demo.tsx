@@ -25,7 +25,7 @@ export function CampaignDemo() {
         consentText: "I agree to receive the StackAlign campaign acceptance-test email."
       }, { ip: "192.0.2.10", userAgent: navigator.userAgent, source: "m3-playwright-acceptance", jurisdiction: "GDPR" });
       const id = "m3-campaign-acceptance";
-      await engine.create({ id, name: "M3 exactly-once acceptance", recipientContactIds: [contact.id], listUnsubscribeHeaderPresent: true, senderAuthenticated: true, timezone: "UTC", rateLimitPerHour: 10 });
+      await engine.create({ id, name: "M3 exactly-once acceptance", recipientContactIds: [contact.id], listUnsubscribeHeaderPresent: true, senderAuthenticated: true, sender: { fromName: "StackAlign Test", physicalAddress: "1 Sender Way, Boston, MA 02110" }, timezone: "UTC", rateLimitPerHour: 10 });
       await engine.schedule(id, Date.now() + 60_000);
       setCampaignId(id);
       setStatus("Scheduled for 60 seconds from creation. Advance the browser clock, then dispatch.");
